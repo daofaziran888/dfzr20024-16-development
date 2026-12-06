@@ -12,7 +12,7 @@ class RestoreService(BaseModuleService):
     ENTITY = "修复单"
     OPERATION_TERM = "提交确认"
     ACTION_HOLD = None
-    LIST_FIELDS = ["古籍编号", "损坏描述", "修复方案", "修复师", "预计工时", "开始日期", "当前状态"]
+    LIST_FIELDS = ["项目编号", "古籍编号", "损坏描述", "修复方案", "修复师", "预计工时", "开始日期", "当前状态", "当前经办人", "财务确认人", "交接回执号"]
     REQUIRED_FIELDS = ["古籍编号", "损坏描述", "修复方案"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"提交确认": "待确认", "提交修复单": "已确认", "撤回记录": "已撤回"}
@@ -42,6 +42,17 @@ class RestoreService(BaseModuleService):
         rows = store.rows(self.MODULE)
         entry = {"id": max((int(row.get("id", 0)) for row in rows), default=0) + 1}
         entry.update({field: values.get(field) for field in self.LIST_FIELDS})
+        # 修复单本身只保存一个修复师；当前经办人初始等同修复师，
+        # 交接生效后才切换到接手人，原修复师始终留在“修复师”字段。
+        entry["当前经办人"] = entry.get("修复师") or ""
+        entry["财务确认人"] = entry.get("财务确认人") or "财务李"
+        entry["交接回执号"] = entry.get("交接回执号") or ""
+        entry["已完成工作"] = values.get("已完成工作") or []
+        remaining = values.get("剩余工序")
+        if remaining is None:
+            remaining = [entry.get("当前状态")] if entry.get("当前状态") else []
+        entry["剩余工序"] = remaining if isinstance(remaining, list) else [str(remaining)]
+        entry["交接历史"] = []
         entry["status"] = self.STATUS_ORDER[0]
         entry["pending"] = True
         entry["abnormal"] = False
@@ -58,6 +69,9 @@ class RestoreService(BaseModuleService):
                 "古籍编号": r.get("古籍编号"),
                 "损坏描述": r.get("损坏描述"),
                 "修复师": r.get("修复师"),
+                "当前经办人": r.get("当前经办人") or r.get("修复师"),
+                "财务确认人": r.get("财务确认人"),
+                "交接回执号": r.get("交接回执号"),
                 "开始日期": r.get("开始日期"),
                 "预计工时": r.get("预计工时"),
                 "状态": r.get("status"),

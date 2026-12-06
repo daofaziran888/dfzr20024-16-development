@@ -22,6 +22,9 @@ from app.services.temp_monitor import TempMonitorService
 from app.services.microfilm import MicrofilmService
 from app.services.bind_repair import BindRepairService
 from app.services.emergency import EmergencyService
+from app.services.handover import HandoverService
+from app.services.requisition import MaterialRequisitionService
+from app.services.writeoff import MaterialWriteoffService
 
 SERVICES: dict[str, BaseModuleService] = {
     "book": BookService(),
@@ -44,6 +47,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "microfilm": MicrofilmService(),
     "bind_repair": BindRepairService(),
     "emergency": EmergencyService(),
+    "restore_handover": HandoverService(),
+    "material_requisition": MaterialRequisitionService(),
+    "material_writeoff": MaterialWriteoffService(),
 }
 
 

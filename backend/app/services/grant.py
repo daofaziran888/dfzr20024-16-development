@@ -11,7 +11,7 @@ class GrantService(BaseModuleService):
     ENTITY = "项目档案"
     OPERATION_TERM = "提交确认"
     ACTION_HOLD = None
-    LIST_FIELDS = ["项目名称", "经费来源", "金额", "起止时间", "负责人", "古籍范围", "进度"]
+    LIST_FIELDS = ["项目编号", "项目名称", "经费来源", "金额", "起止时间", "负责人", "古籍范围", "进度"]
     REQUIRED_FIELDS = ["项目名称", "经费来源", "金额"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"提交确认": "待确认", "提交项目档案": "已确认", "撤回记录": "已撤回"}

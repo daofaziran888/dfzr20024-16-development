@@ -25,11 +25,12 @@ export async function listEntries(
 
 export async function createEntry(
   key: string,
-  values: Record<string, string>,
+  values: Record<string, unknown>,
+  extra: { operator?: string; role?: string } = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}`, {
     method: 'POST',
-    body: JSON.stringify({ values }),
+    body: JSON.stringify({ values, ...extra }),
   })
   return await response.json()
 }
@@ -38,10 +39,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  extra: { operator?: string; role?: string; amount?: number | string; values?: Record<string, unknown> } = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, ...extra }),
   })
   return await response.json()
 }

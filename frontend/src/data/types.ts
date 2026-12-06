@@ -5,7 +5,7 @@ export type EntryRow = {
   status: string
   pending: boolean
   abnormal: boolean
-  [field: string]: string | number | boolean
+  [field: string]: unknown
 }
 
 export type ModuleMeta = {
@@ -18,6 +18,10 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
+  /** 交接/领用/核销台账的专用列表面板与操作提示。 */
+  extra?: 'handover' | 'requisition' | 'writeoff'
+  /** 登记表单必填字段；未指定时沿用字段列表前三个。 */
+  required?: string[]
   metrics: string[]
 }
 
@@ -31,6 +35,7 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow | null
 }
 
 export type OverviewResult = {

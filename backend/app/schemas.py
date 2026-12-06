@@ -24,8 +24,16 @@ class ActionResult(BaseModel):
 class EntryPayload(BaseModel):
     values: dict[str, Any] = Field(default_factory=dict)
     remark: str | None = None
+    operator: str | None = None
+    role: str | None = None
 
 
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 经办权限与财务权限分别核对：动作可以携带实际操作人和角色。
+    operator: str | None = None
+    role: str | None = None
+    # 领用确认、核销受理等动作可能需要显式金额。
+    amount: float | str | None = None
+    values: dict[str, Any] = Field(default_factory=dict)

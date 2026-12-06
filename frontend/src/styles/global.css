@@ -251,3 +251,12 @@ h2 {
     max-height: 90dvh;
   }
 }
+/* 工序交接与材料台账的经办/财务提示 */
+.actor-bar { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+.actor-bar select, .actor-bar input, .filter-bar input, .create-field textarea {
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 13px;
+}
+.create-field textarea { width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; }
+.hint-text { color: var(--muted); font-size: 12px; }
+.receipt-panel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+  background: #eef4ff; border: 1px solid #c7d7fe; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
